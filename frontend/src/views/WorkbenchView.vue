@@ -15,6 +15,9 @@
       </div>
     </header>
 
+    <HydrantWaterPanel v-if="meta.key === 'hydrant'" @changed="reload" />
+    <GearWaterCheckPanel v-else-if="meta.key === 'gear'" @changed="reload" />
+
     <div class="stat-row">
       <article v-for="item in stats" :key="item.label" class="stat-card">
         <span class="stat-label">{{ item.label }}</span>
@@ -96,6 +99,8 @@
 <script setup lang="ts">
 import { computed, onMounted, ref } from 'vue'
 
+import GearWaterCheckPanel from '@/components/GearWaterCheckPanel.vue'
+import HydrantWaterPanel from '@/components/HydrantWaterPanel.vue'
 import {
   createEntry,
   downloadEntries,
